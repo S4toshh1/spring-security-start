@@ -15,13 +15,4 @@ public class SpringSecurityStartApplication {
         SpringApplication.run(SpringSecurityStartApplication.class, args);
     }
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
-                .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(auth -> auth
-                        .anyRequest().authenticated())
-                .httpBasic(Customizer.withDefaults()).build();
-    }
-
 }
